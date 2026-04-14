@@ -1,0 +1,760 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北京无限新媒文化传播有限公司</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a56db',
+                        secondary: '#e2e8f0',
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+            .bg-gradient-blue {
+                background: linear-gradient(135deg, #1a56db 0%, #3b82f6 100%);
+            }
+        }
+        
+        /* 自定义样式 */
+        .hero-section {
+            background: linear-gradient(135deg, #1a56db 0%, #3b82f6 100%);
+            height: 100vh;
+            min-height: 600px;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #1a56db;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4);
+        }
+        
+        .client-logo {
+            filter: grayscale(100%);
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+        
+        .client-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-light">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed w-full bg-white bg-opacity-95 shadow-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/fb4fe51e938b4ab58c0a5939e036e7c3~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260414130202A8ADC2C3E2E0EB79CF6B&amp;rrcfp=e75484ac&amp;x-expires=1776747722&amp;x-signature=zH7P9DHAIpNZiRTnKDaGL7Z6cEc%3D" alt="北京无限新媒文化传播有限公司" class="h-10">
+            </a>
+            
+            <!-- 桌面导航 -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="nav-link text-gray-700 hover:text-primary font-medium">关于我们</a>
+                <a href="#about" class="nav-link text-gray-700 hover:text-primary font-medium">主营业务</a>
+                <a href="#clients" class="nav-link text-gray-700 hover:text-primary font-medium">合作客户</a>
+                <a href="#team" class="nav-link text-gray-700 hover:text-primary font-medium">团队介绍</a>
+                <a href="#contact" class="nav-link text-gray-700 hover:text-primary font-medium">联系我们</a>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menu-toggle" class="md:hidden text-gray-700 focus:outline-none">
+                <i class="fa fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white shadow-md">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-3">
+                <a href="#about" class="text-gray-700 hover:text-primary font-medium py-2">关于我们</a>
+                <a href="#about" class="text-gray-700 hover:text-primary font-medium py-2">主营业务</a>
+                <a href="#clients" class="text-gray-700 hover:text-primary font-medium py-2">合作客户</a>
+                <a href="#team" class="text-gray-700 hover:text-primary font-medium py-2">团队介绍</a>
+                <a href="#contact" class="text-gray-700 hover:text-primary font-medium py-2">联系我们</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区 -->
+    <section class="hero-section flex items-center justify-center relative overflow-hidden">
+        <!-- 宇宙深邃蓝色背景 -->
+        <div class="absolute inset-0 bg-gradient-to-br from-[#0a0a2a] via-[#1a1a4a] to-[#0f0f3f] z-0"></div>
+        
+        <!-- 星空装饰元素 -->
+        <div class="absolute inset-0 z-10 overflow-hidden">
+            <!-- 星星容器 -->
+            <div id="stars" class="absolute inset-0"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 z-20 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 text-shadow" data-aos="fade-up" data-aos-delay="100" style="font-size: 36px;">
+                北京无限新媒文化传播有限公司
+            </h1>
+            <p class="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+                专业的文化传播与品牌服务伙伴
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4" data-aos="fade-up" data-aos-delay="300">
+                <a href="#about" class="bg-white text-primary hover:bg-gray-100 px-8 py-3 rounded-lg font-medium transition-all-300 shadow-lg">
+                    了解更多
+                </a>
+                <a href="#contact" class="bg-transparent border-2 border-white text-white hover:bg-white/10 px-8 py-3 rounded-lg font-medium transition-all-300">
+                    联系我们
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主营业务 -->
+    <section class="py-16 bg-white relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4" data-aos="fade-up">主营业务</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6" data-aos="fade-up" data-aos-delay="100"></div>
+                <p class="text-gray-600 max-w-3xl mx-auto text-lg" data-aos="fade-up" data-aos-delay="200">
+                    我们提供全方位的商务服务与营销代运营解决方案，助力企业品牌增长
+                </p>
+            </div>
+            
+            <!-- 业务盒子网格 -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 广告服务 -->
+                <div class="bg-white rounded-xl shadow-lg p-8 border border-gray-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-bullhorn text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">广告服务</h3>
+                    <p class="text-gray-600 mb-4">
+                        专业的广告创意设计、制作与投放服务，覆盖多平台媒体资源
+                    </p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-primary mr-2"></i>
+                            <span>创意广告设计</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-primary mr-2"></i>
+                            <span>媒体投放策略</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-primary mr-2"></i>
+                            <span>效果评估分析</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 艺人网红服务 -->
+                <div class="bg-white rounded-xl shadow-lg p-8 border border-gray-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-users text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">艺人网红服务</h3>
+                    <p class="text-gray-600 mb-4">
+                        明星艺人与网红KOL资源对接，提供全案营销策划执行
+                    </p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-primary mr-2"></i>
+                            <span>艺人资源对接</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-primary mr-2"></i>
+                            <span>KOL营销策划</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-primary mr-2"></i>
+                            <span>活动演出执行</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 营销策划服务 -->
+                <div class="bg-white rounded-xl shadow-lg p-8 border border-gray-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-lightbulb-o text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">营销策划服务</h3>
+                    <p class="text-gray-600 mb-4">
+                        专业的品牌营销策划，从策略制定到活动执行的全流程服务
+                    </p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-primary mr-2"></i>
+                            <span>品牌策略规划</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-primary mr-2"></i>
+                            <span>活动策划执行</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-primary mr-2"></i>
+                            <span>市场推广方案</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 代理运营服务 -->
+                <div class="bg-white rounded-xl shadow-lg p-8 border border-gray-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-line-chart text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">代理运营服务</h3>
+                    <p class="text-gray-600 mb-4">
+                        多平台代运营服务，包括电商、游戏、短视频、直播等领域
+                    </p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-primary mr-2"></i>
+                            <span>电商平台代运营</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-primary mr-2"></i>
+                            <span>短视频内容运营</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-primary mr-2"></i>
+                            <span>直播带货运营</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-primary mr-2"></i>
+                            <span>游戏产品运营</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 行业覆盖 -->
+            <div class="mt-16 bg-gradient-to-r from-primary/5 to-primary/10 rounded-2xl p-8" data-aos="fade-up">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">行业覆盖</h3>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <span class="bg-white px-6 py-3 rounded-full text-primary font-medium shadow-sm">电商平台</span>
+                    <span class="bg-white px-6 py-3 rounded-full text-primary font-medium shadow-sm">游戏行业</span>
+                    <span class="bg-white px-6 py-3 rounded-full text-primary font-medium shadow-sm">短视频平台</span>
+                    <span class="bg-white px-6 py-3 rounded-full text-primary font-medium shadow-sm">直播电商</span>
+                    <span class="bg-white px-6 py-3 rounded-full text-primary font-medium shadow-sm">社交媒体</span>
+                    <span class="bg-white px-6 py-3 rounded-full text-primary font-medium shadow-sm">品牌营销</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4" data-aos="fade-up">关于我们</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6" data-aos="fade-up" data-aos-delay="100"></div>
+                <p class="text-gray-600 max-w-3xl mx-auto text-lg" data-aos="fade-up" data-aos-delay="200">
+                    北京无限新媒文化传播有限公司成立于2016年，是一家以从事文化艺术业为主的企业，致力于为客户提供专业的文化传播与品牌服务。
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <img src="https://p26-doubao-search-sign.byteimg.com/pgc-image/bbb09d056fc2422d9af39fbc4060eb49~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1791693880&amp;x-signature=ZNVttc4ia9P4QLK%2FEP7LvKr64qQ%3D" alt="广告公司创意办公环境" class="rounded-lg shadow-xl w-full">
+                </div>
+                
+                <div data-aos="fade-left" data-aos-delay="100">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">公司简介</h3>
+                    <p class="text-gray-600 mb-6">
+                        北京无限新媒文化传播有限公司位于北京市，企业注册资本300万人民币。自成立以来，我们始终坚持"创新、专业、诚信"的服务理念，为客户提供高质量的文化传播与品牌服务。
+                    </p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start">
+                            <div class="bg-primary/10 p-3 rounded-full mr-4">
+                                <i class="fa fa-calendar text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">成立时间</h4>
+                                <p class="text-gray-600">2016年</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary/10 p-3 rounded-full mr-4">
+                                <i class="fa fa-map-marker text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">公司地址</h4>
+                                <p class="text-gray-600">北京市</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary/10 p-3 rounded-full mr-4">
+                                <i class="fa fa-money text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">注册资本</h4>
+                                <p class="text-gray-600">300万人民币</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- 合作客户 -->
+    <section id="clients" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4" data-aos="fade-up">合作客户</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6" data-aos="fade-up" data-aos-delay="100"></div>
+                <p class="text-gray-600 max-w-3xl mx-auto text-lg" data-aos="fade-up" data-aos-delay="200">
+                    我们与众多知名企业建立了长期稳定的合作关系，为客户提供专业的服务。
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <!-- 客户1 -->
+                <div class="bg-white rounded-lg shadow-lg p-6 flex items-center justify-center h-32" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-qvj2lq49k0/6153a7dce47e4d6c9868e52a5af65a79~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1791692113&amp;x-signature=TdkZBbEH%2BLG4ch1weBTTiX8Q81c%3D" alt="蒙牛集团" class="client-logo max-h-20 max-w-full">
+                </div>
+                
+                <!-- 客户2 -->
+                <div class="bg-white rounded-lg shadow-lg p-6 flex items-center justify-center h-32" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://p26-doubao-search-sign.byteimg.com/labis/5b715ee0ca35fc8d57ea5ededab60fce~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1791692113&amp;x-signature=yY11pNqu0ptdkK8JtMQcqYNjBro%3D" alt="现代牧业集团" class="client-logo max-h-20 max-w-full">
+                </div>
+                
+                <!-- 客户3 -->
+                <div class="bg-white rounded-lg shadow-lg p-6 flex items-center justify-center h-32" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-xv4ileqgde/bcca088c7e1c42648fef08dbc0165f93~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1791692113&amp;x-signature=K1H5ijzA%2B2aMZExS%2Fytbdvfi8fo%3D" alt="云天励飞" class="client-logo max-h-20 max-w-full">
+                </div>
+                
+                <!-- 客户4 -->
+                <div class="bg-white rounded-lg shadow-lg p-6 flex items-center justify-center h-32" data-aos="fade-up" data-aos-delay="400">
+                    <img src="https://p3-doubao-search-sign.byteimg.com/isp-i18n-media/image/dd2a891e1bd0d136487b84a13fd3e659~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1791692113&amp;x-signature=UD5Wek8%2FjRcxvBW3vYfzGpywFlM%3D" alt="NBA" class="client-logo max-h-20 max-w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 团队介绍 -->
+    <section id="team" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4" data-aos="fade-up">团队介绍</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6" data-aos="fade-up" data-aos-delay="100"></div>
+                <p class="text-gray-600 max-w-3xl mx-auto text-lg" data-aos="fade-up" data-aos-delay="200">
+                    我们拥有一支专业、高效、创新的团队，为客户提供高质量的服务。
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <img src="https://p11-doubao-search-sign.byteimg.com/pgc-image/e8393350c7a04cfd85a1f34a5bfba924~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1791693880&amp;x-signature=Z1YghnI7eZXFNnNwBLKKPnip%2FJY%3D" alt="广告公司团队工作场景" class="rounded-lg shadow-xl w-full">
+                </div>
+                
+                <div data-aos="fade-left" data-aos-delay="100">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">我们的团队</h3>
+                    <p class="text-gray-600 mb-6">
+                        我们的团队由一群充满激情、专业高效的人才组成，拥有丰富的行业经验和专业知识，致力于为客户提供最优质的服务。
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-primary/10 p-3 rounded-full mr-4">
+                                <i class="fa fa-user text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">专业的团队成员</h4>
+                                <p class="text-gray-600">我们的团队成员拥有丰富的行业经验和专业知识，能够为客户提供专业的服务。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary/10 p-3 rounded-full mr-4">
+                                <i class="fa fa-lightbulb-o text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">创新的思维方式</h4>
+                                <p class="text-gray-600">我们鼓励团队成员保持创新的思维方式，不断探索新的服务模式和方法。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary/10 p-3 rounded-full mr-4">
+                                <i class="fa fa-handshake-o text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">良好的团队协作</h4>
+                                <p class="text-gray-600">我们注重团队协作，通过有效的沟通和协作，为客户提供高质量的服务。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4" data-aos="fade-up">联系我们</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6" data-aos="fade-up" data-aos-delay="100"></div>
+                <p class="text-gray-600 max-w-3xl mx-auto text-lg" data-aos="fade-up" data-aos-delay="200">
+                    如果您对我们的服务感兴趣，或者有任何问题，请随时与我们联系。
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div data-aos="fade-right">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">联系方式</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-primary/10 p-3 rounded-full mr-4">
+                                <i class="fa fa-map-marker text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">公司地址</h4>
+                                <p class="text-gray-600">北京市</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary/10 p-3 rounded-full mr-4">
+                                <i class="fa fa-phone text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">联系电话</h4>
+                                <p class="text-gray-600">010-12345678</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary/10 p-3 rounded-full mr-4">
+                                <i class="fa fa-envelope text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">电子邮箱</h4>
+                                <p class="text-gray-600">info@infinite-media.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary/10 p-3 rounded-full mr-4">
+                                <i class="fa fa-clock-o text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">工作时间</h4>
+                                <p class="text-gray-600">周一至周五: 9:00 - 18:00</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-bold text-gray-800 mb-4">关注我们</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-primary/10 hover:bg-primary/20 p-3 rounded-full transition-all duration-300">
+                                <i class="fa fa-weixin text-primary text-xl"></i>
+                            </a>
+                            <a href="#" class="bg-primary/10 hover:bg-primary/20 p-3 rounded-full transition-all duration-300">
+                                <i class="fa fa-weibo text-primary text-xl"></i>
+                            </a>
+                            <a href="#" class="bg-primary/10 hover:bg-primary/20 p-3 rounded-full transition-all duration-300">
+                                <i class="fa fa-linkedin text-primary text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div data-aos="fade-left" data-aos-delay="100">
+                    <form id="contact-form" class="bg-white rounded-lg shadow-lg p-8">
+                        <div class="mb-6">
+                            <label for="name" class="block text-gray-700 font-medium mb-2">姓名</label>
+                            <input type="text" id="name" name="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="请输入您的姓名" required="">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="email" class="block text-gray-700 font-medium mb-2">电子邮箱</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="请输入您的电子邮箱" required="">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="phone" class="block text-gray-700 font-medium mb-2">联系电话</label>
+                            <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="请输入您的联系电话" required="">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 font-medium mb-2">留言内容</label>
+                            <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="请输入您的留言内容" required=""></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-3 px-6 rounded-lg transition-all duration-300 shadow-lg">
+                            提交留言
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">北京无限新媒文化传播有限公司</h3>
+                    <p class="text-gray-400 mb-4">
+                        专业的文化传播与品牌服务伙伴
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-all duration-300">
+                            <i class="fa fa-weixin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-all duration-300">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-all duration-300">
+                            <i class="fa fa-linkedin text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-all duration-300">关于我们</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-all duration-300">主营业务</a></li>
+                        <li><a href="#clients" class="text-gray-400 hover:text-white transition-all duration-300">合作客户</a></li>
+                        <li><a href="#team" class="text-gray-400 hover:text-white transition-all duration-300">团队介绍</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-all duration-300">联系我们</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">业务范围</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition-all duration-300">组织文化艺术交流活动</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition-all duration-300">公共关系服务</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition-all duration-300">企业策划</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition-all duration-300">影视策划</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition-all duration-300">广告服务</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">联系我们</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-gray-400 mt-1 mr-3"></i>
+                            <span class="text-gray-400">北京市</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-phone text-gray-400 mt-1 mr-3"></i>
+                            <span class="text-gray-400">010-12345678</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-envelope text-gray-400 mt-1 mr-3"></i>
+                            <span class="text-gray-400">info@infinite-media.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-400">
+                    © 2026 北京无限新媒文化传播有限公司. 保留所有权利.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary hover:bg-primary/90 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 opacity-0 invisible">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // 初始化AOS动画库
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+            
+            // 导航栏滚动效果
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 100) {
+                    navbar.classList.add('py-2', 'shadow-md');
+                    navbar.classList.remove('py-3', 'shadow-sm');
+                    
+                    backToTop.classList.remove('opacity-0', 'invisible');
+                    backToTop.classList.add('opacity-100', 'visible');
+                } else {
+                    navbar.classList.add('py-3', 'shadow-sm');
+                    navbar.classList.remove('py-2', 'shadow-md');
+                    
+                    backToTop.classList.add('opacity-0', 'invisible');
+                    backToTop.classList.remove('opacity-100', 'visible');
+                }
+            });
+            
+            // 移动端菜单切换
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            menuToggle.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // 如果是移动端，点击后关闭菜单
+                        if (!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+            
+            // 返回顶部按钮
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // 联系表单提交
+            const contactForm = document.getElementById('contact-form');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // 获取表单数据
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const phone = document.getElementById('phone').value;
+                const message = document.getElementById('message').value;
+                
+                // 模拟表单提交
+                alert(`感谢您的留言，${name}！我们会尽快与您联系。`);
+                
+                // 重置表单
+                contactForm.reset();
+            });
+            
+            // 星空动画效果
+            function createStars() {
+                const starsContainer = document.getElementById('stars');
+                const starsCount = 300; // 增加星星数量
+                
+                for (let i = 0; i < starsCount; i++) {
+                    const star = document.createElement('div');
+                    
+                    // 随机位置
+                    const x = Math.random() * 100;
+                    const y = Math.random() * 100;
+                    
+                    // 随机大小 - 增加更大的星星
+                    const size = Math.random() * 4;
+                    
+                    // 随机亮度 - 更多变化
+                    const opacity = Math.random() * 0.9 + 0.1;
+                    
+                    // 随机闪烁延迟
+                    const delay = Math.random() * 8;
+                    
+                    // 随机闪烁持续时间
+                    const duration = Math.random() * 4 + 1;
+                    
+                    // 星星类型
+                    const starType = Math.random();
+                    
+                    star.style.position = 'absolute';
+                    star.style.left = `${x}%`;
+                    star.style.top = `${y}%`;
+                    star.style.width = `${size}px`;
+                    star.style.height = `${size}px`;
+                    star.style.backgroundColor = starType > 0.9 ? '#ffd700' : (starType > 0.7 ? '#87ceeb' : 'white');
+                    star.style.borderRadius = '50%';
+                    star.style.opacity = opacity;
+                    star.style.animation = `twinkle ${duration}s infinite ease-in-out`;
+                    star.style.animationDelay = `${delay}s`;
+                    star.style.boxShadow = starType > 0.8 ? `0 0 ${size * 2}px ${size * 0.5}px rgba(255, 255, 255, 0.5)` : 'none';
+                    
+                    starsContainer.appendChild(star);
+                }
+            }
+            
+            // 添加闪烁动画CSS
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes twinkle {
+                    0%, 100% { opacity: 0.2; }
+                    50% { opacity: 0.8; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // 创建星空
+            createStars();
+        });
+    </script>
+
+</body></html>
